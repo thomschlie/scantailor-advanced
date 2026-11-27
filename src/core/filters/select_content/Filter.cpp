@@ -14,6 +14,7 @@
 
 #include <QJsonArray>
 
+#include "Application.h"
 #include "CacheDrivenTask.h"
 #include "LayoutDetector.h"
 #include "FilterUiInterface.h"
@@ -24,7 +25,6 @@
 #include "ProjectWriter.h"
 #include "Task.h"
 #include "Utils.h"
-#include "Application.h"
 
 using namespace foundation;
 
