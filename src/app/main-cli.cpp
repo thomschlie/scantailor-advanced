@@ -224,7 +224,13 @@ int main(int argc, char* argv[]) {
       return fail("unknown option: --reset-layout-all (did you mean --reset-layout=all?)");
     }
   }
-  p.process(arguments);
+  // QCommandLineParser::process() exits with status 1 on a bad option, but 1 means that pages failed.
+  if (!p.parse(arguments)) {
+    return fail(p.errorText() + " (see --help)");
+  }
+  if (p.isSet("help") || p.isSet("help-all")) {
+    p.process(arguments);
+  }
 
   const QStringList images = p.positionalArguments();
   const QString project = p.value("project");
