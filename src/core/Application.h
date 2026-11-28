@@ -31,6 +31,10 @@ class Application : public QApplication {
   // Static, because scantailor-cli has no Application object.
   static QString findPortableConfigPath();
 
+  // Lifts Qt 6's image allocation limit for large scans (the constructor calls it; scantailor-cli,
+  // which has no Application object, calls it itself).
+  static void liftImageAllocationLimit();
+
  private:
   void initTranslations();
 
