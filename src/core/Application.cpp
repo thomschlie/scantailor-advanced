@@ -104,10 +104,11 @@ QString Application::findPortableConfigPath() {
 void Application::liftImageAllocationLimit() {
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
   // Qt 6 refuses to decode images that need more than QImageReader's default allocation
-  // limit: 128 MB up to Qt 6.5.1, 256 MB from Qt 6.5.2 on. Under the lower limit an A4 colour
-  // page at 600 dpi (133 MB) is already above it; a 600-dpi colour scan of an open book
-  // (e.g. 10015x7109 px, 285 MB) is above both. Such a page failed to load without a clear
-  // message, in the GUI and in batch.
+  // limit: 128 MiB up to Qt 6.5.1, 256 MiB from Qt 6.5.2 on (Qt calls them "MB" but counts
+  // 1024 * 1024 bytes; sizes here are of the decoded 32-bit image). Under the lower limit an
+  // A4 colour page at 600 dpi (133 MiB) is already above it; a 600-dpi colour scan of an open
+  // book (e.g. 10015x7109 px, 272 MiB) is above both. Such a page failed to load without a
+  // clear message, in the GUI and in batch.
   // Scans are trusted local input and their size is the point; lift the limit unless the
   // user set one with QT_IMAGEIO_MAXALLOC.
   if (qEnvironmentVariableIsEmpty("QT_IMAGEIO_MAXALLOC")) {

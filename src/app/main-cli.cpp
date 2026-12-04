@@ -114,8 +114,8 @@ bool parseStage(const QCommandLineParser& parser, const QString& name, const int
 int main(int argc, char* argv[]) {
   // A QCoreApplication needs no Qt platform plugin and no display; without a QApplication the filters make no widgets.
   QCoreApplication app(argc, argv);
-  // As the GUI: large scans (above Qt 6's default image allocation limit, 128 MB up to Qt 6.5.1,
-  // 256 MB from 6.5.2) must load.
+  // As the GUI: large scans (above Qt 6's default image allocation limit, 128 MiB up to Qt 6.5.1,
+  // 256 MiB from 6.5.2) must load.
   Application::liftImageAllocationLimit();
   // Without a console, QCommandLineParser on Windows shows help and errors in a message box that blocks scripts.
   qputenv("QT_COMMAND_LINE_PARSER_NO_GUI_MESSAGE_BOXES", "1");
